@@ -82,9 +82,10 @@ maji-ndogo-dashboard/
 |-- README.md
 |-- MajiNdogo.pbix
 |-- images/        (dashboard screenshots)
+|-- icons/         (dashboard icons)
 |-- sql/           (queries)
 |-- presentation/  (PDF slides)
 ```
  
 ## Author
-Ozokolo Ifeanyi Pedro, Data Analyst
+Ozokolo Ifeanyi Pedro, Data Science Aspirant
