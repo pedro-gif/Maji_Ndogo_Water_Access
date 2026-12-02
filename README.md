@@ -83,7 +83,6 @@ maji-ndogo-dashboard/
 |-- MajiNdogo.pbix
 |-- images/        (dashboard screenshots)
 |-- icons/         (dashboard icons)
-|-- sql/           (queries)
 |-- presentation/  (PDF slides)
 ```
  
