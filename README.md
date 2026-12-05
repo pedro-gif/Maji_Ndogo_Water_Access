@@ -3,7 +3,7 @@
 A Power BI dashboard on water access, water quality, queues and safety in Maji Ndogo.
 It covers 5 provinces, 25 towns and 28M people, with a $146.7M budget.
  
-![Homepage](images/homepage.png)
+![Homepage](images/Homepage.png)
  
 ## Aim
 Show where people struggle most to get safe water, and where the money should go first.
