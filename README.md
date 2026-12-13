@@ -2,7 +2,7 @@
  
 Final project, ALX Africa (2025). A full water-services analysis for the fictional country of Maji Ndogo, using SQL, Excel, Power BI and PowerPoint.
  
-> **Quick links:** [SQL queries](SQL_Queries_README.md) | [Slides (PDF)](presentation/Maji_Ndogo_Water_Project.pdf)
+> **Quick links:** [SQL queries](Queries_README.md) | [Slides (PDF)](presentation/Maji_Ndogo_Water_Project.pdf)
  
 ![Homepage](images/Homepage.png)
  
