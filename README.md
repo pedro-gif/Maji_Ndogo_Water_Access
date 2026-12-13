@@ -1,57 +1,112 @@
-# Maji Ndogo Water Project Dashboard
+# Maji Ndogo Water Project: Project Summary
  
-A Power BI dashboard on water access, water quality, queues and safety in Maji Ndogo.
-It covers 5 provinces, 25 towns and 28M people, with a $146.7M budget.
+Final project, ALX Africa (2025). A full water-services analysis for the fictional country of Maji Ndogo, using SQL, Excel, Power BI and PowerPoint.
+ 
+> **Quick links:** [SQL queries](SQL_Queries_README.md) | [Slides (PDF)](presentation/Maji_Ndogo_Water_Project.pdf)
  
 ![Homepage](images/Homepage.png)
  
-## Aim
-Show where people struggle most to get safe water, and where the money should go first.
+---
  
-## Objectives
-- See who has clean water and who does not
-- Find how long people wait in queues
-- Check the quality of water sources
-- Study crime and incidents at water sources
-- Compare provinces, and rural vs urban
-- Give clear steps for the budget
-## Tools
-- Power BI (dashboard)
-- SQL (data cleaning and queries)
-- Excel (checks)
-## Dashboard Pages
+## 1. Why the data was collected
+ 
+Maji Ndogo has about 28 million people. Many of them do not have safe water close to home. The project was a country-wide survey to answer four simple questions:
+ 
+1. Who has clean water, and who does not?
+2. How long do people wait to get it?
+3. How safe is access to water?
+4. Where should the repair money go first?
+ 
+The survey gave stakeholders facts to plan with, instead of guesses.
+ 
+## 2. How the data was collected
+ 
+A team of **engineers, field surveyors, scientists and analysts** collected the data.
+ 
+| Step | What happened |
+|------|---------------|
+| 1. Locate | Field surveyors visited towns across 5 provinces (Sokoto, Kilimani, Akatsi, Hawassa, Amanzi). |
+| 2. Record the source | At each visit they logged the type of water source (tap in home, broken tap, shared tap, well, river) and how many people use it. |
+| 3. Time the queue | They wrote down how long people waited in the queue, and how many times the source was visited. |
+| 4. Score the quality | Surveyors gave each source a quality score from 1 (terrible) to 10 (clean home tap). |
+| 5. Test the water | Scientists tested wells for biological and chemical pollution and recorded the result. |
+| 6. Water access safety | Surveyors carried out research using questionnaires to find out what crimes happen at water points, and recorded the responses. |
+| 7. Store it | Everything went into one database with **60,000+ records** across linked tables. |
+ 
+**Main tables:** `location`, `visits`, `water_source`, `water_quality`, `well_pollution`, `employee`, `global_water_access`, `data_dictionary`.
+ 
+Home-tap records combine many households into one row. For example, one record can cover about 160 homes and 956 people. That keeps the database small.
+ 
+## 3. Timeline
+ 
+| When | What |
+|------|------|
+| 1 Jan 2021 | First survey visit in the database (record 0) |
+| 4 Jan 2021 | First water quality tests on wells |
+| 2021 | Surveyors keep visiting sources across all 5 provinces for the whole year |
+| 2025 | I analysed the data as my ALX final project |
+| After analysis | Excel checks, SQL cleaning, Power BI dashboard (6 pages), PDF slides and this README |
+ 
+## 4. Why this analysis is needed
+ 
+- **Access is low.** 66% of people are below basic access to water (about 18M people). Only 1 in 3 has clean, basic access.
+- **Queues are long.** The longest wait is 8.98 hours.
+- **Water is not safe.** About 17K sources are contaminated.
+- **People are not safe at water points.** There are 77,226 incidents.
+- **The budget is limited.** $146.7M must reach 28M people. Without analysis, money can go to the wrong places.
+ 
+## 5. Data cleaning
+ 
+The data was not clean. I checked it with Excel first, then fixed it with SQL (full code in [SQL_Queries_README.md](SQL_Queries_README.md)).
+ 
+| Problem | Rows | What I did |
+|---------|------|------------|
+| Queue times over 500 minutes (more than 8 hours) | 105 | Checked them. They match the 8.98-hour maximum on the dashboard. |
+| Home taps with a perfect score of 10 but visited twice (should not happen) | 218 | Flagged for an audit |
+| Well descriptions wrongly starting with "Clean" (for example "Clean Bacteria: E. coli") | 38 | Removed the word "Clean" (26 E. coli, 12 Giardia) |
+| Wells marked "Clean" while biological contamination was above 0.01 | 64 | Changed to "Contaminated: Biological" |
+ 
+The worst mistake is calling a polluted well "clean". People can get sick.
+ 
+## 6. Dashboard
+ 
+Six Power BI pages, each with a **Rural / Urban** filter.
+ 
 | Page | What it shows |
 |------|---------------|
-| Homepage | Overview of people, budget, incidents and problem scorecard by province |
-| Water Access | Queues by day and hour, and who waits |
-| Water Pollution | Contaminated sources and test results |
-| Crimes | Incidents by type, day and victim |
+| Homepage | Overview of people, budget, incidents and a problem scorecard by province |
+| Queues | Average queue time by day and hour, and who waits |
+| Water Quality | Contaminated sources and test results |
+| Incidents | Incidents by type, day and victim |
 | Projections | Budget, cost per citizen and planned improvements |
 | Budget | Budget vs people served, and cost per province |
  
-## Analysis Breakdown
-**1. Access**
+*Note: on the Rural view, "Towns" shows 1 because all rural areas are stored as one group called "Rural".*
+ 
+## 7. Key findings
+ 
+**Access and source**
 - 66% of people are below basic access (18M people)
-- Only 1 in 3 people has clean, basic access
-- Tap serves 20M, well 5M, river 2M
-**2. Queues**
-- Longest wait is 8.98 hours (Sokoto is the highest at 280 mins on average)
+- Tap serves 20M people, well 5M, river 2M
+ 
+**Queues**
+- Longest wait is 8.98 hours (Sokoto has the highest average at 280 mins)
 - Weekdays peak at 6am and 6pm. Weekends are long all day
 - 74% of people in queues are women
-**3. Water quality**
-- 17K contaminated sources
-- Chemical 40.8%, Biological 30.9%, Clean 28.3%
+ 
+**Water quality**
+- 17K contaminated sources: chemical 40.8%, biological 30.9%, clean 28.3%
 - Akatsi (4.92K) and Kilimani (4.77K) are worst
-**4. Incidents**
-- 77,226 incidents, 7 types
-- Harassment is the most common (23.1K), then theft (14.4K) and sexual assault (13.1K)
+ 
+**Incidents**
+- 77,226 incidents of 7 types. Harassment is most common (23.1K), then theft (14.4K) and sexual assault (13.1K)
 - Peak hour is 22:00. Friday is the worst day
-- Women are the main victims (about 64%)
-**5. Budget and projects**
+- About 64% of victims are women
+ 
+**Budget**
 - $146.74M total, $5.31 per citizen
-- Most spending: install taps, RO filters, drill wells
-**6. Rural vs urban**
-Rural areas are hit the hardest.
+ 
+### Rural areas are hit the hardest
  
 | Measure | Rural | All Maji Ndogo |
 |---------|-------|----------------|
@@ -70,21 +125,39 @@ Rural areas are hit the hardest.
 - Worst rural access: Sokoto (24%), Kilimani (27%), Hawassa (28%)
 - Rural Akatsi has the most contamination (33%)
 - Queues are long everywhere. Rural is only a little worse between peak hours
-## Recommendations
-1. Put rural areas first (start with Sokoto and Akatsi)
-2. Fix water quality (RO and UV filters, repair pipes, test every quarter)
-3. Cut queue times (more taps and wells close to homes)
-4. Make water points safe (lights, patrols, community watch)
-5. Track progress by province until the project is done
-## Folder Structure
+ 
+## 8. Recommendations
+ 
+1. **Put rural areas first.** Start with Sokoto (24% access) and Akatsi (33% polluted).
+2. **Fix water quality.** Install RO and UV filters, repair pipes, test every quarter.
+3. **Cut queue times.** Add taps and wells close to homes, and ease the 6am, 6pm and weekend rush.
+4. **Make water points safe.** Add lights, patrols and community watch. Focus on evenings and Fridays. Protect women and children.
+5. **Track progress by province** and keep the dashboard updated as work starts.
+ 
+## 9. Tools and process
+ 
+1. **Excel:** open the data and run quick checks
+2. **SQL (MySQL):** clean and analyse the data
+3. **Power BI:** build the dashboard
+4. **PowerPoint and PDF:** report with aim, objectives and recommendations
+ 
+## 10. Folder structure
+ 
 ```
-maji-ndogo-dashboard/
+maji-ndogo-Water_Access/
 |-- README.md
-|-- MajiNdogo.pbix
-|-- images/        (dashboard screenshots)
-|-- icons/         (dashboard icons)
-|-- presentation/  (PDF slides)
+|-- SQL_Queries_README.md
+|-- Maji Ndogo Water project.pbix
+|-- images/          (dashboard screenshots)
+|-- presentation/    (PDF slides)
 ```
  
+## 11. What I learned
+ 
+Being an analyst takes patience. As a beginner I got frustrated with my code many times. I watched tutorials, got stuck, fixed it and kept going.
+ 
 ## Author
-Ozokolo Ifeanyi Pedro, Data Science Aspirant
+Ozokolo Ifeanyi Pedro, Data Analyst | Data Scienece Aspirant
+ 
+*The Maji Ndogo scenario and database come from ALX Data Analyst course material.*
+ 
